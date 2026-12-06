@@ -84,6 +84,7 @@ const CliWeatherSchema = z.object({
   successRate: z.number(),
   avgDurationMs: z.number(),
   byCategory: z.record(
+    z.string(),
     z.object({
       count: z.number(),
       successRate: z.number(),
@@ -117,8 +118,8 @@ export const WeatherResponseSchema = z.object({
   }),
   cliWeather: z.array(CliWeatherSchema),
   adaptiveBonuses: z.array(AdaptiveBonusSchema),
-  tierRecommendations: z.array(z.record(z.unknown())),
-  learningInsights: z.array(z.record(z.unknown())).optional(),
+  tierRecommendations: z.array(z.record(z.string(), z.unknown())),
+  learningInsights: z.array(z.record(z.string(), z.unknown())).optional(),
   recommendedMappings: z.array(RecommendedMappingSchema).optional(),
   explorationRate: z.number(),
   coldStartThreshold: z.number(),
